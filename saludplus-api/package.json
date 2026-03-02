@@ -1,0 +1,28 @@
+{
+  "name": "saludplus-api",
+  "version": "1.0.0",
+  "author": "Natalia Vargas",
+  "description": "Objetivo del Reto: Diseñar e implementar una solución que utilice una base de datos relacional (PostgreSQL) para datos estructurados y una base de datos NoSQL (MongoDB) para datos semi-estructurados, con el fin de mejorar la gestión de datos en el sistema de clínicas SaludPlus.",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "nodemon src/server.js",
+    "schema": "node src/config/initSchema.js",
+    "migrate": "node scripts/run-migration.js",
+    "migrate:debug": "cross-env DEBUG_MIGRATION=true node scripts/run-migration.js",
+    "sync": "node scripts/run-sync.js",
+    "setup": "npm run schema && npm run migrate && npm run sync"
+  },
+  "dependencies": {
+    "csv-parse": "^6.1.0",
+    "dotenv": "^17.3.1",
+    "express": "^5.2.1",
+    "mongoose": "^9.2.3",
+    "pg": "^8.19.0"
+  },
+  "devDependencies": {
+    "cross-env": "^10.1.0",
+    "nodemon": "^3.0.3"
+  }
+}
